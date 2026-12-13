@@ -439,7 +439,7 @@
 var MATCHS=[
  {d:"2027-02-21T15:00:00-05:00", adv:"Charlotte FC",            dom:0, lieu:"Bank of America Stadium",    tv:"Apple TV (MLS Pass)"},
  {d:"2027-02-27T15:00:00-05:00", adv:"Toronto FC",              dom:0, lieu:"BMO Field",                  tv:"Apple TV (MLS Pass)"},
- {d:"2027-03-07T15:00:00-05:00", adv:"D.C. United",             dom:1, lieu:"Inter Miami CF Stadium",     tv:"Apple TV (MLS Pass) · heure à confirmer"},
+ {d:"2027-03-07T15:00:00-05:00", adv:"D.C. United",             dom:1, lieu:"Inter Miami CF Stadium",     tv:"Apple TV (MLS Pass)", conf:1},
  {d:"2027-03-17T19:00:00-04:00", adv:"Philadelphia Union",      dom:0, lieu:"Subaru Park",                tv:"Apple TV (MLS Pass)"},
  {d:"2027-03-21T16:00:00-04:00", adv:"New England Revolution",  dom:0, lieu:"Gillette Stadium",            tv:"Apple TV (MLS Pass)"},
  {d:"2027-03-27T19:00:00-04:00", adv:"Columbus Crew",           dom:0, lieu:"ScottsMiracle-Gro Field",    tv:"Apple TV (MLS Pass)"},
@@ -601,8 +601,8 @@ function construireListe(){
   var h="";
   for(var i=0;i<MATCHS.length;i++){
     var m=MATCHS[i], d=new Date(m.d);
-    h+="<div class='lm' data-d='"+m.d+"'>"+
-       "<div class='lm-date'>"+d.getDate()+" "+MOIS[d.getMonth()]+" · "+pad(d.getHours())+" h "+pad(d.getMinutes())+"</div>"+
+    h+="<div class='lm'"+(m.conf?" data-conf='1'":"")+" data-d='"+m.d+"'>"+
+       "<div class='lm-date'>"+d.getDate()+" "+MOIS[d.getMonth()]+(m.conf?" · heure à confirmer":" · "+pad(d.getHours())+" h "+pad(d.getMinutes()))+"</div>"+
        "<div class='lm-match'>"+(m.dom?"vs ":"@ ")+m.adv+"<div class='lm-tv'>📺 "+m.tv+"</div></div>"+
        "<div class='cd'>—</div></div>";
   }
@@ -619,7 +619,7 @@ function majListe(){
       var sec=Math.floor(diff/1000), j=Math.floor(sec/86400); sec%=86400;
       var h=Math.floor(sec/3600); sec%=3600;
       var mi=Math.floor(sec/60); var s=sec%60;
-      cd.textContent=(j>0? j+" j ":"")+pad(h)+" h "+pad(mi)+" min "+pad(s)+" s";
+      cd.textContent=(el.getAttribute("data-conf")?"≈ ":"")+(j>0? j+" j ":"")+pad(h)+" h "+pad(mi)+" min "+pad(s)+" s";
       cd.className="cd";
     } else if(diff>-3*3600*1000){
       cd.textContent="EN DIRECT"; cd.className="cd direct";
