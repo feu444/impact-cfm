@@ -330,6 +330,23 @@
     font-weight: 700;
     cursor: pointer;
   }
+
+  .liste { display: flex; flex-direction: column; }
+  .lm { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        padding: 10px 0; border-bottom: 1px solid #152338; }
+  .lm:last-child { border-bottom: 0; }
+  .lm-date { font-size: 11px; color: #8fa8bf; width: 88px; flex: none; font-variant-numeric: tabular-nums; }
+  .lm-match { flex: 1; font-size: 13px; font-weight: 700; color: #f1f5f9; }
+  .lm .cd { font-size: 11px; font-weight: 700; color: #38bdf8; text-align: right;
+            white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lm .cd.direct { color: #22c55e; }
+  .lm .cd.fini { color: #475569; }
+  .lm.passe .lm-match, .lm.passe .lm-date { color: #64748b; }
+  @media (max-width: 380px) {
+    .lm { flex-wrap: wrap; }
+    .lm-date { width: 100%; }
+    .lm .cd { text-align: left; }
+  }
 </style>
 </head>
 <body>
@@ -381,6 +398,12 @@
       🎟️ Stade Saputo à guichets fermés pour la rencontre de ce week-end.
     </div>
     <div class="suivant" id="suivant"></div>
+  </div>
+
+  <!-- CARTE TOUS LES MATCHS -->
+  <div class="carte">
+    <div class="titre-section">📅 TOUS LES MATCHS · SAISON 2027</div>
+    <div class="liste" id="liste-matchs"></div>
   </div>
 </div>
 
@@ -567,6 +590,44 @@ function ajouterMessageUI(pseudo, txt, estMoi) {
 }
 
 initChatOnline();
+</script>
+
+<script>
+function construireListe(){
+  var box=document.getElementById("liste-matchs");
+  if(!box||typeof MATCHS==="undefined") return;
+  var h="";
+  for(var i=0;i<MATCHS.length;i++){
+    var m=MATCHS[i], d=new Date(m.d);
+    h+="<div class='lm' data-d='"+m.d+"'>"+
+       "<div class='lm-date'>"+d.getDate()+" "+MOIS[d.getMonth()]+" · "+pad(d.getHours())+" h "+pad(d.getMinutes())+"</div>"+
+       "<div class='lm-match'>"+(m.dom?"vs ":"@ ")+m.adv+"</div>"+
+       "<div class='cd'>—</div></div>";
+  }
+  box.innerHTML=h;
+}
+
+function majListe(){
+  var rows=document.querySelectorAll("#liste-matchs .lm");
+  for(var i=0;i<rows.length;i++){
+    var el=rows[i], iso=el.getAttribute("data-d"), cd=el.querySelector(".cd");
+    if(!cd) continue;
+    var diff=new Date(iso).getTime()-Date.now();
+    if(diff>0){
+      var sec=Math.floor(diff/1000), j=Math.floor(sec/86400); sec%=86400;
+      var h=Math.floor(sec/3600); sec%=3600;
+      var mi=Math.floor(sec/60); var s=sec%60;
+      cd.textContent=(j>0? j+" j ":"")+pad(h)+" h "+pad(mi)+" min "+pad(s)+" s";
+      cd.className="cd";
+    } else if(diff>-3*3600*1000){
+      cd.textContent="EN DIRECT"; cd.className="cd direct";
+    } else {
+      cd.textContent="terminé"; cd.className="cd fini"; el.className="lm passe";
+    }
+  }
+}
+
+construireListe(); majListe(); setInterval(majListe,1000);
 </script>
 </body>
 </html>
