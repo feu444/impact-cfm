@@ -337,6 +337,7 @@
   .lm:last-child { border-bottom: 0; }
   .lm-date { font-size: 11px; color: #8fa8bf; width: 88px; flex: none; font-variant-numeric: tabular-nums; }
   .lm-match { flex: 1; font-size: 13px; font-weight: 700; color: #f1f5f9; }
+  .lm-tv { font-size: 10px; color: #7f9ab5; margin-top: 3px; font-weight: 600; }
   .lm .cd { font-size: 11px; font-weight: 700; color: #38bdf8; text-align: right;
             white-space: nowrap; font-variant-numeric: tabular-nums; }
   .lm .cd.direct { color: #22c55e; }
@@ -404,6 +405,7 @@
   <div class="carte">
     <div class="titre-section">📅 TOUS LES MATCHS · SAISON 2027</div>
     <div class="liste" id="liste-matchs"></div>
+    <div class="lm-tv" style="margin-top:12px;line-height:1.5">Tous les matchs sont sur MLS Season Pass, dans l'application Apple TV. Les diffusions en français sont annoncées par le club.</div>
   </div>
 </div>
 
@@ -601,7 +603,7 @@ function construireListe(){
     var m=MATCHS[i], d=new Date(m.d);
     h+="<div class='lm' data-d='"+m.d+"'>"+
        "<div class='lm-date'>"+d.getDate()+" "+MOIS[d.getMonth()]+" · "+pad(d.getHours())+" h "+pad(d.getMinutes())+"</div>"+
-       "<div class='lm-match'>"+(m.dom?"vs ":"@ ")+m.adv+"</div>"+
+       "<div class='lm-match'>"+(m.dom?"vs ":"@ ")+m.adv+"<div class='lm-tv'>📺 "+m.tv+"</div></div>"+
        "<div class='cd'>—</div></div>";
   }
   box.innerHTML=h;
